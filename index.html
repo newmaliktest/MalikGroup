@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malik Group of Companies</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #050505;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    header {
+      width: 100%;
+      padding: 20px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand img {
+      width: 55px;
+      height: 55px;
+      object-fit: contain;
+      background: white;
+      border-radius: 12px;
+      padding: 5px;
+    }
+
+    .brand h2 {
+      font-size: 22px;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff1d25;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 150px 8% 80px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 50px;
+      background:
+        radial-gradient(circle at top left, rgba(255, 0, 0, 0.25), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.10), transparent 30%),
+        #050505;
+      position: relative;
+    }
+
+    .hero-content h1 {
+      font-size: 62px;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h1 span {
+      color: #ff1d25;
+    }
+
+    .hero-content p {
+      font-size: 19px;
+      color: #d7d7d7;
+      line-height: 1.7;
+      max-width: 650px;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .btn {
+      padding: 16px 30px;
+      border-radius: 50px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-red {
+      background: #ff1d25;
+      color: white;
+      box-shadow: 0 0 25px rgba(255, 29, 37, 0.45);
+    }
+
+    .btn-red:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 35px rgba(255, 29, 37, 0.8);
+    }
+
+    .btn-white {
+      background: white;
+      color: black;
+    }
+
+    .btn-white:hover {
+      transform: translateY(-4px);
+      background: #eeeeee;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 35px;
+      padding: 35px;
+      text-align: center;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      background: #ff1d25;
+      filter: blur(90px);
+      opacity: 0.35;
+      top: -80px;
+      right: -80px;
+    }
+
+    .hero-card img {
+      width: 260px;
+      background: white;
+      padding: 20px;
+      border-radius: 30px;
+      position: relative;
+      animation: floatLogo 3s ease-in-out infinite;
+    }
+
+    .hero-card h3 {
+      margin-top: 25px;
+      font-size: 26px;
+      position: relative;
+    }
+
+    .hero-card p {
+      margin-top: 12px;
+      color: #cccccc;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-14px);
+      }
+    }
+
+    .section {
+      padding: 90px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-title h2 {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .section-title span {
+      color: #ff1d25;
+    }
+
+    .section-title p {
+      color: #bbbbbb;
+      font-size: 18px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+    }
+
+    .service-card {
+      background: #111111;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 25px;
+      padding: 30px;
+      transition: 0.35s;
+      min-height: 230px;
+    }
+
+    .service-card:hover {
+      transform: translateY(-12px);
+      border-color: #ff1d25;
+      box-shadow: 0 25px 60px rgba(255, 29, 37, 0.15);
+    }
+
+    .service-card .icon {
+      font-size: 42px;
+      margin-bottom: 18px;
+    }
+
+    .service-card h3 {
+      font-size: 22px;
+      margin-bottom: 14px;
+      color: #ff1d25;
+    }
+
+    .service-card p {
+      color: #cfcfcf;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .fun-zone {
+      background:
+        linear-gradient(135deg, rgba(255,29,37,0.18), rgba(0,0,0,0.95)),
+        #101010;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .fun-box {
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 35px;
+      padding: 50px 30px;
+    }
+
+    .fun-box h2 {
+      font-size: 40px;
+      margin-bottom: 18px;
+    }
+
+    .fun-box h2 span {
+      color: #ff1d25;
+    }
+
+    .fun-box p {
+      color: #dddddd;
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    #customerMessage {
+      margin-top: 25px;
+      font-size: 25px;
+      color: #ffcc00;
+      font-weight: bold;
+      min-height: 40px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      text-align: center;
+    }
+
+    .stat {
+      background: #111111;
+      border-radius: 25px;
+      padding: 35px 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat h3 {
+      font-size: 38px;
+      color: #ff1d25;
+      margin-bottom: 8px;
+    }
+
+    .stat p {
+      color: #cccccc;
+    }
+
+    .contact {
+      background: #080808;
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: center;
+      background: linear-gradient(145deg, #151515, #080808);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 35px;
+      padding: 45px;
+    }
+
+    .contact-box h2 {
+      font-size: 38px;
+      margin-bottom: 18px;
+    }
+
+    .contact-box h2 span {
+      color: #ff1d25;
+    }
+
+    .contact-box p {
+      color: #cccccc;
+      line-height: 1.7;
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,0.07);
+      padding: 30px;
+      border-radius: 25px;
+    }
+
+    .contact-card h3 {
+      color: #ff1d25;
+      margin-bottom: 18px;
+      font-size: 25px;
+    }
+
+    .contact-card a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      margin: 14px 0;
+      font-size: 18px;
+    }
+
+    footer {
+      padding: 25px;
+      text-align: center;
+      background: black;
+      color: #aaaaaa;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .floating {
+      position: fixed;
+      font-size: 28px;
+      pointer-events: none;
+      animation: fall 4s linear forwards;
+      z-index: 9999;
+    }
+
+    @keyframes fall {
+      0% {
+        top: -50px;
+        opacity: 1;
+        transform: rotate(0deg);
+      }
+      100% {
+        top: 110vh;
+        opacity: 0;
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 1000px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .buttons {
+        justify-content: center;
+      }
+
+      .services,
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .hero-content h1 {
+        font-size: 40px;
+      }
+
+      .hero-card img {
+        width: 200px;
+      }
+
+      .services,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title h2,
+      .fun-box h2,
+      .contact-box h2 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="WATER MARK RED(4).jpg" alt="Malik Group Logo" />
+      <h2>Malik Group</h2>
+    </div>
+
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#customer">Become Customer</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>
+        Welcome to <br />
+        <span>Malik Group</span> of Companies
+      </h1>
+
+      <p>
+        We handle scrap trading, transportation, site clearance, heavy equipment support,
+        waste removal and general contracting work across UAE. Big work? Heavy work?
+        Urgent work? Malik Group is ready.
+      </p>
+
+      <div class="buttons">
+        <button class="btn btn-red" onclick="beCustomer()">Be Our Customer</button>
+        <button class="btn btn-white" onclick="scrollToContact()">Contact Malik Group</button>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <img src="WATER MARK RED(4).jpg" alt="Malik Group Logo" />
+      <h3>Moving Forward. Building Strong.</h3>
+      <p>
+        Professional service with manpower, machinery, trucks and complete site support.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="section-title">
+      <h2>Our <span>Services</span></h2>
+      <p>One group. Multiple solutions. Strong service.</p>
+    </div>
+
+    <div class="services">
+      <div class="service-card">
+        <div class="icon">♻️</div>
+        <h3>Scrap Trading</h3>
+        <p>
+          Collection and purchase of metal scrap, cable scrap, machinery scrap,
+          mixed scrap, SS, MS and other industrial materials.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🚛</div>
+        <h3>Transportation</h3>
+        <p>
+          Trucks, pickups and transport support for scrap, machinery, material shifting
+          and project logistics.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🏗️</div>
+        <h3>Site Clearance</h3>
+        <p>
+          Complete site cleaning, waste removal, loading, manpower support and area clearance
+          after project completion.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">⚙️</div>
+        <h3>Machinery Support</h3>
+        <p>
+          Excavators, wheel loaders, cranes, jack hammer support, heavy equipment and
+          construction related services.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fun-zone" id="customer">
+    <div class="fun-box">
+      <h2>Be Our <span>Customer</span></h2>
+
+      <p>
+        If your site is full of scrap, your material needs transport, or your work needs
+        strong hands — press the button below. Malik Group will not run away from heavy work.
+        Heavy work is our gym.
+      </p>
+
+      <button class="btn btn-red" onclick="beCustomer()">Yes, I Want Malik Group!</button>
+
+      <div id="customerMessage"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      <h2>Why Choose <span>Malik Group?</span></h2>
+      <p>Fast response, strong work and professional handling.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <h3>24/7</h3>
+        <p>Support</p>
+      </div>
+
+      <div class="stat">
+        <h3>100%</h3>
+        <p>Hard Work</p>
+      </div>
+
+      <div class="stat">
+        <h3>UAE</h3>
+        <p>Service Area</p>
+      </div>
+
+      <div class="stat">
+        <h3>MG</h3>
+        <p>Trusted Group</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="contact-box">
+      <div>
+        <h2>Let’s Start <span>Your Work</span></h2>
+        <p>
+          Contact Malik Group for scrap trading, transportation, general contracting,
+          waste removal, heavy equipment and site clearance work.
+        </p>
+
+        <p>
+          Tell us your requirement. We will arrange manpower, transport and machinery
+          as per the site condition.
+        </p>
+      </div>
+
+      <div class="contact-card">
+        <h3>Contact Details</h3>
+        <a href="tel:+971501156907">📞 +971 50 115 6907</a>
+        <a href="mailto:info@malikgroup.ae">✉️ info@malikgroup.ae</a>
+        <a href="#">📍 Abu Dhabi, UAE</a>
+
+        <button class="btn btn-red" onclick="window.location.href='tel:+971501156907'">
+          Call Now
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Malik Group of Companies. All Rights Reserved.
+  </footer>
+
+  <script>
+    function beCustomer() {
+      const messages = [
+        "Welcome! Malik Group customer mode activated ✅",
+        "Good choice! Heavy work is now our headache 💪",
+        "You bring the work, we bring the trucks 🚛",
+        "Scrap, transport, site clearance? Malik Group is ready 🔥",
+        "Congratulations! You selected strong service 😄",
+        "Your project just found the right team 🏗️"
+      ];
+
+      const random = messages[Math.floor(Math.random() * messages.length)];
+      document.getElementById("customerMessage").innerText = random;
+
+      for (let i = 0; i < 30; i++) {
+        createFloatingIcon();
+      }
+    }
+
+    function createFloatingIcon() {
+      const icons = ["🚛", "♻️", "🏗️", "⚙️", "🔥", "✅", "💪"];
+      const icon = document.createElement("div");
+
+      icon.className = "floating";
+      icon.innerText = icons[Math.floor(Math.random() * icons.length)];
+      icon.style.left = Math.random() * 100 + "vw";
+      icon.style.animationDuration = Math.random() * 2 + 3 + "s";
+
+      document.body.appendChild(icon);
+
+      setTimeout(() => {
+        icon.remove();
+      }, 5000);
+    }
+
+    function scrollToContact() {
+      document.getElementById("contact").scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+  </script>
+
+</body>
+</html>
